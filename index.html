@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Untuk Delfianti</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#3a0b24}
+body{font-family:Quicksand,sans-serif;color:#fff0f4;display:flex;justify-content:center}
+#app{position:relative;width:100%;max-width:430px;height:100%;height:100dvh;overflow:hidden;background:radial-gradient(circle at 50% 35%,#a3244f,#3a0b24 75%)}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:24px;text-align:center;z-index:2}
+.hide{display:none}
+h1{font:700 2.5rem "Dancing Script",cursive}
+.big{font-size:7rem;animation:beat 1.2s infinite}
+button{font:700 1.3rem Quicksand,sans-serif;border:0;border-radius:40px;padding:16px 48px;background:#ff5c8a;color:#fff;box-shadow:0 6px 0 #b8245a;cursor:pointer}
+button:active{transform:translateY(4px);box-shadow:0 2px 0 #b8245a}
+@keyframes beat{50%{transform:scale(1.15)}}
+.heart{position:absolute;bottom:-40px;animation:rise linear forwards;pointer-events:none}
+@keyframes rise{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+.photo{position:absolute;width:52%;aspect-ratio:3/4;background:#fff;padding:6px 6px 26px;box-shadow:0 10px 24px #0008;z-index:3;opacity:0;transform:translateY(80vh) rotate(0);transition:transform 1.6s cubic-bezier(.2,.8,.2,1),opacity 1s}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo.in{opacity:1;transform:translateY(0) rotate(var(--r))}
+.photo.dim{opacity:.22}
+#end h1{font-size:2.6rem;line-height:1.35;text-shadow:0 2px 12px #000;animation:show 2.5s both}
+@keyframes show{from{opacity:0;transform:scale(.8)}}
+</style>
+</head>
+<body>
+<main id="app">
+<section class="screen" id="ask">
+  <div class="big">💖</div>
+  <h1>Do you love me ?</h1>
+  <button id="yes">Yes i do</button>
+</section>
+<section class="screen hide" id="end">
+  <h1>I Love U So Much More Than Anything Forever My Loveeee Delfianti Azzahra, S.Pd.,</h1>
+  <div style="font-size:3rem">💞</div>
+</section>
+<audio id="music" loop preload="auto">
+  <source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5c/Frederic_Chopin_-_Nocturne_Eb_major_Opus_9%2C_number_2.ogg/Frederic_Chopin_-_Nocturne_Eb_major_Opus_9%2C_number_2.ogg.mp3" type="audio/mpeg">
+  <source src="https://upload.wikimedia.org/wikipedia/commons/5/5c/Frederic_Chopin_-_Nocturne_Eb_major_Opus_9%2C_number_2.ogg" type="audio/ogg">
+</audio>
+</main>
+<script>
+const app=document.getElementById('app');
+setInterval(()=>{
+  const h=document.createElement('span');
+  h.className='heart';
+  h.textContent=['❤️','💕','💗','🌹'][Math.random()*4|0];
+  h.style.left=Math.random()*92+'%';
+  h.style.fontSize=16+Math.random()*24+'px';
+  h.style.animationDuration=4+Math.random()*4+'s';
+  app.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+},350);
+const pos=[[4,5,-9],[44,10,8],[8,30,6],[42,37,-7],[3,56,-5],[43,60,10]];
+const base='https://raw.githubusercontent.com/Yusupdiva/for-delfianti/main/';
+const photos=pos.map((p,i)=>{
+  const d=document.createElement('div');
+  d.className='photo hide';
+  d.style.left=p[0]+'%';d.style.top=p[1]+'%';
+  d.style.setProperty('--r',p[2]+'deg');
+  const im=new Image();im.src=base+(i+1)+'.jpg';im.alt='Foto '+(i+1);
+  d.appendChild(im);app.appendChild(d);
+  return d;
+});
+document.getElementById('yes').onclick=()=>{
+  document.getElementById('music').play().catch(()=>{});
+  document.getElementById('ask').classList.add('hide');
+  photos.forEach((d,i)=>setTimeout(()=>{
+    d.classList.remove('hide');d.offsetWidth;d.classList.add('in');
+  },500+i*2000));
+  setTimeout(()=>{
+    photos.forEach(d=>d.classList.add('dim'));
+    document.getElementById('end').classList.remove('hide');
+  },500+photos.length*2000+2000);
+};
+</script>
+</body>
+</html>
