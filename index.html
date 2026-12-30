@@ -1,107 +1,765 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Untuk Delfianti</title>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden;background:#3a0b24}
-body{font-family:Quicksand,sans-serif;color:#fff0f4;display:flex;justify-content:center}
-#app{position:relative;width:100%;max-width:430px;height:100%;height:100dvh;overflow:hidden;background:radial-gradient(circle at 50% 35%,#a3244f,#3a0b24 75%)}
-.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:24px;text-align:center;z-index:2}
-.hide{display:none}
-h1{font:700 2.5rem "Dancing Script",cursive}
-.big{font-size:7rem;animation:beat 1.2s infinite}
-button{font:700 1.3rem Quicksand,sans-serif;border:0;border-radius:40px;padding:16px 48px;background:#ff5c8a;color:#fff;box-shadow:0 6px 0 #b8245a;cursor:pointer}
-button:active{transform:translateY(4px);box-shadow:0 2px 0 #b8245a}
-@keyframes beat{50%{transform:scale(1.15)}}
-.heart{position:absolute;bottom:-40px;animation:rise linear forwards;pointer-events:none}
-@keyframes rise{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
-.photo{position:absolute;width:52%;aspect-ratio:3/4;background:#fff;padding:6px 6px 26px;box-shadow:0 10px 24px #0008;z-index:3;opacity:0;transform:translateY(80vh) rotate(0);transition:transform 1.6s cubic-bezier(.2,.8,.2,1),opacity 1s}
-.photo img{width:100%;height:100%;object-fit:cover}
-.photo.in{opacity:1;transform:translateY(0) rotate(var(--r))}
-.photo.dim{opacity:.22}
-#end h1{font-size:2.6rem;line-height:1.35;text-shadow:0 2px 12px #000;animation:show 2.5s both}
-@keyframes show{from{opacity:0;transform:scale(.8)}}
-#no{background:#fff0f4;color:#a3244f;box-shadow:0 6px 0 #c98aa0;transition:left .2s,top .2s}
-#no.run{position:absolute;z-index:5}
-#note{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom,0px));background:#fff6b0;color:#5a1030;font-weight:700;padding:10px 18px;border-radius:8px;transform:rotate(-3deg)}
-#note.hide{display:none}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For Delfianti Azzahra, S.Pd.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-dark: #1c0713;
+      --rose-glow: #ff4d8d;
+      --gold-soft: #ffd6a5;
+      --cream: #fff7f9;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 15%, #3b0d24 0%, #190510 55%, #0c0208 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .font-serif-romantic {
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .phone-stage {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background: linear-gradient(165deg, #4b102c 0%, #260718 45%, #13040d 100%);
+    }
+
+    @media (min-width: 640px) {
+      .phone-stage {
+        width: min(430px, 56.25dvh);
+        height: min(92dvh, 764px);
+        border-radius: 40px;
+        border: 8px solid #2b1a24;
+        box-shadow:
+          0 25px 70px rgba(0, 0, 0, 0.7),
+          0 0 0 1px rgba(255, 190, 215, 0.2),
+          inset 0 0 24px rgba(255, 140, 185, 0.12);
+      }
+    }
+
+    #fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.16); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.12); }
+      70% { transform: scale(1); }
+    }
+
+    .heart-beat {
+      animation: heartbeat 1.7s ease-in-out infinite;
+      filter: drop-shadow(0 0 24px rgba(255, 77, 141, 0.75));
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, #ff4d8d 0%, #ff758f 50%, #ffb3c1 100%);
+      color: #240514;
+      box-shadow: 0 10px 30px rgba(255, 77, 141, 0.45), inset 0 1px 1px rgba(255,255,255,0.65);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-yes:active {
+      transform: scale(0.95);
+    }
+
+    .photo-card {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 62%;
+      max-width: 255px;
+      background: #fff9fb;
+      padding: 10px 10px 34px 10px;
+      border-radius: 14px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.7);
+      opacity: 0;
+      transform: translate(-50%, 120%) scale(0.75) rotate(0deg);
+      transition:
+        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.3s ease;
+      z-index: 12;
+      touch-action: manipulation;
+    }
+
+    .photo-card.show {
+      opacity: 1;
+      transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, 0px))) scale(var(--sc, 1)) rotate(var(--rot, 0deg));
+    }
+
+    .photo-card.float-active {
+      animation: gentleFloat var(--dur, 4.5s) ease-in-out infinite alternate;
+    }
+
+    @keyframes gentleFloat {
+      0% {
+        transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, 0px) - 7px)) scale(var(--sc, 1)) rotate(calc(var(--rot, 0deg) - 1.5deg));
+      }
+      100% {
+        transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, 0px) + 7px)) scale(var(--sc, 1)) rotate(calc(var(--rot, 0deg) + 1.5deg));
+      }
+    }
+
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 9 / 14;
+      border-radius: 9px;
+      overflow: hidden;
+      background: linear-gradient(155deg, #ffe3ec 0%, #ffd6e0 45%, #fce1e8 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-caption {
+      position: absolute;
+      bottom: 8px;
+      left: 10px;
+      right: 10px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: #5c1936;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    .screen.hidden-screen {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .final-text-glow {
+      text-shadow: 0 0 22px rgba(255, 130, 175, 0.7), 0 4px 18px rgba(0, 0, 0, 0.65);
+    }
+
+    .tap-hint-pill {
+      background: rgba(25, 6, 17, 0.65);
+      border: 1px solid rgba(255, 194, 217, 0.35);
+      backdrop-filter: blur(8px);
+      animation: pulseHint 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseHint {
+      0%, 100% { opacity: 0.78; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-2px); }
+    }
+
+    #toast {
+      position: absolute;
+      bottom: 86px;
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      background: rgba(34, 8, 22, 0.9);
+      border: 1px solid rgba(255, 182, 209, 0.35);
+      color: #ffe9f1;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      z-index: 60;
+      white-space: nowrap;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
 </head>
 <body>
-<main id="app">
-<section class="screen" id="ask">
-  <div class="big">💖</div>
-  <h1>Do you love me ?</h1>
-  <button id="yes">Yes i do</button>
-  <button id="no">No</button>
-  <p id="note" class="hide" role="status">Harus Yes I Do 😝</p>
-</section>
-<section class="screen hide" id="end">
-  <h1>I Love U So Much More Than Anything Forever My Loveeee Delfianti Azzahra, S.Pd.,</h1>
-  <div style="font-size:3rem">💞</div>
-</section>
-<audio id="music" loop preload="auto">
-  <source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5c/Frederic_Chopin_-_Nocturne_Eb_major_Opus_9%2C_number_2.ogg/Frederic_Chopin_-_Nocturne_Eb_major_Opus_9%2C_number_2.ogg.mp3" type="audio/mpeg">
-  <source src="https://upload.wikimedia.org/wikipedia/commons/5/5c/Frederic_Chopin_-_Nocturne_Eb_major_Opus_9%2C_number_2.ogg" type="audio/ogg">
-</audio>
-</main>
-<script>
-const app=document.getElementById('app');
-setInterval(()=>{
-  const h=document.createElement('span');
-  h.className='heart';
-  h.textContent=['❤️','💕','💗','🌹'][Math.random()*4|0];
-  h.style.left=Math.random()*92+'%';
-  h.style.fontSize=16+Math.random()*24+'px';
-  h.style.animationDuration=4+Math.random()*4+'s';
-  app.appendChild(h);
-  setTimeout(()=>h.remove(),8000);
-},350);
-const pos=[[4,5,-9],[44,10,8],[8,30,6],[42,37,-7],[3,56,-5],[43,60,10]];
-const base='https://raw.githubusercontent.com/Yusupdiva/for-delfianti/main/';
-const photos=pos.map((p,i)=>{
-  const d=document.createElement('div');
-  d.className='photo hide';
-  d.style.left=p[0]+'%';d.style.top=p[1]+'%';
-  d.style.setProperty('--r',p[2]+'deg');
-  const im=new Image();im.src=base+(i+1)+'.jpg';im.alt='Foto '+(i+1);
-  d.appendChild(im);app.appendChild(d);
-  return d;
-});
-const no=document.getElementById('no');
-no.onclick=()=>{
-  const box=document.getElementById('ask');
-  if(!no.classList.contains('run')){
-    const gap=document.createElement('div');
-    gap.style.height=no.offsetHeight+'px';
-    no.before(gap);
-    no.classList.add('run');
-  }
-  const maxX=box.clientWidth-no.offsetWidth-20, maxY=box.clientHeight-no.offsetHeight-100;
-  const y=document.getElementById('yes');
-  let x,t,i=0;
-  do{
-    x=10+Math.random()*(maxX-10);
-    t=20+Math.random()*(maxY-20);
-  }while(++i<50 && x<y.offsetLeft+y.offsetWidth && x+no.offsetWidth>y.offsetLeft && t<y.offsetTop+y.offsetHeight+10 && t+no.offsetHeight>y.offsetTop-10);
-  no.style.left=x+'px';no.style.top=t+'px';
-  document.getElementById('note').classList.remove('hide');
-};
-document.getElementById('yes').onclick=()=>{
-  document.getElementById('music').play().catch(()=>{});
-  document.getElementById('ask').classList.add('hide');
-  photos.forEach((d,i)=>setTimeout(()=>{
-    d.classList.remove('hide');d.offsetWidth;d.classList.add('in');
-  },500+i*2000));
-  setTimeout(()=>{
-    photos.forEach(d=>d.classList.add('dim'));
-    document.getElementById('end').classList.remove('hide');
-  },500+photos.length*2000+2000);
-};
-</script>
+  <main class="phone-stage" id="stage">
+    <canvas id="fx-canvas"></canvas>
+
+    <!-- Kontrol Musik Random -->
+    <header class="absolute top-3 right-3 z-40 flex items-center gap-1.5">
+      <button
+        id="btn-shuffle-song"
+        type="button"
+        class="text-[10px] px-2.5 py-1.5 rounded-full bg-black/35 hover:bg-black/55 text-pink-100 backdrop-blur-md border border-pink-200/25 transition cursor-pointer"
+        aria-label="Ganti Lagu Romantis Random"
+      >
+        🔀 <span id="music-status">Memilih lagu...</span>
+      </button>
+      <button
+        id="btn-mute"
+        type="button"
+        class="w-9 h-9 rounded-full bg-black/35 hover:bg-black/55 backdrop-blur-md border border-pink-200/25 text-pink-100 flex items-center justify-center text-sm transition cursor-pointer"
+        aria-label="Mute atau Unmute Musik"
+      >
+        🔊
+      </button>
+    </header>
+
+    <!-- SCREEN 1: INTRO -->
+    <section
+      id="screen-intro"
+      class="screen z-20 flex flex-col items-center justify-center px-6 text-center"
+    >
+      <div class="mb-2 text-[11px] uppercase tracking-[0.28em] text-pink-200/75">
+        Special Surprise
+      </div>
+
+      <div class="heart-beat my-4 select-none" aria-hidden="true">
+        <svg width="132" height="122" viewBox="0 0 132 122" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="heartGrad" x1="16" y1="10" x2="116" y2="114" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ff9ebb" />
+              <stop offset="50%" stop-color="#ff4d8d" />
+              <stop offset="100%" stop-color="#b51754" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M66 114C66 114 12 80.5 12 39.5C12 22.1 25.6 10 42.2 10C52.6 10 61.8 15.2 66 23.4C70.2 15.2 79.4 10 89.8 10C106.4 10 120 22.1 120 39.5C120 80.5 66 114 66 114Z"
+            fill="url(#heartGrad)"
+          />
+          <ellipse cx="41" cy="34" rx="11" ry="6.5" transform="rotate(-28 41 34)" fill="rgba(255,255,255,0.42)" />
+        </svg>
+      </div>
+
+      <h1 class="font-serif-romantic text-3xl sm:text-4xl font-bold text-pink-50 drop-shadow-md mb-6">
+        Do you love me ?
+      </h1>
+
+      <div class="relative flex flex-col items-center gap-3 w-full max-w-[250px]">
+        <button
+          id="btn-yes"
+          type="button"
+          class="btn-yes w-full py-3.5 px-7 rounded-full text-lg font-bold tracking-wide cursor-pointer"
+        >
+          Yes i do 💕
+        </button>
+
+        <button
+          id="btn-no"
+          type="button"
+          class="text-xs px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/15 text-pink-200/80 border border-pink-200/20 transition-transform duration-200"
+        >
+          No
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: FOTO BERTEBARAN DI UDARA (MANUAL TAP) -->
+    <section
+      id="screen-photos"
+      class="screen hidden-screen z-20 flex flex-col justify-between p-4 pt-16 pb-6 cursor-pointer select-none"
+    >
+      <div class="text-center pointer-events-none z-30">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-pink-200/80">Our Sweet Moments</p>
+        <p id="photo-progress" class="text-xs text-pink-100/90 mt-0.5 font-medium">Tap dimanapun untuk memunculkan foto 1</p>
+      </div>
+
+      <div id="photo-stage" class="relative flex-1 w-full"></div>
+
+      <div class="flex flex-col items-center gap-2 z-30 pointer-events-none">
+        <span id="photo-tap-hint" class="tap-hint-pill px-4 py-1.5 rounded-full text-[11px] text-pink-100">
+          👆 Tap dimanapun untuk lanjut
+        </span>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: PESAN PENUTUP ROMANTIS (MANUAL TAP) -->
+    <section
+      id="screen-final"
+      class="screen hidden-screen z-30 flex flex-col items-center justify-center px-6 text-center cursor-pointer select-none"
+    >
+      <div class="mb-4 text-4xl heart-beat" aria-hidden="true">💖</div>
+
+      <div class="rounded-3xl bg-white/8 backdrop-blur-md border border-pink-200/25 px-5 py-7 shadow-2xl max-w-full">
+        <p class="text-[11px] uppercase tracking-[0.26em] text-amber-200/90 mb-3">
+          Forever &amp; Always
+        </p>
+        <h2
+          id="final-message"
+          class="font-serif-romantic text-2xl sm:text-[26px] leading-snug font-bold text-pink-50 final-text-glow"
+        ></h2>
+      </div>
+
+      <div class="mt-7 flex flex-col items-center gap-3">
+        <button
+          id="btn-replay"
+          type="button"
+          class="btn-yes px-6 py-2.5 rounded-full text-sm font-bold cursor-pointer"
+        >
+          Putar Ulang ↻
+        </button>
+      </div>
+    </section>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <script>
+    const PHOTO_MOMENTS = [
+      { src: "https://raw.githubusercontent.com/Yusupdiva/for-delfianti/main/1.jpg", label: "Momen 1 • Delfianti" },
+      { src: "https://raw.githubusercontent.com/Yusupdiva/for-delfianti/main/2.jpg", label: "Momen 2 • Delfianti" },
+      { src: "https://raw.githubusercontent.com/Yusupdiva/for-delfianti/main/3.jpg", label: "Momen 3 • Delfianti" },
+      { src: "https://raw.githubusercontent.com/Yusupdiva/for-delfianti/main/4.jpg", label: "Momen 4 • Delfianti" },
+      { src: "https://raw.githubusercontent.com/Yusupdiva/for-delfianti/main/5.jpg", label: "Momen 5 • Delfianti" },
+      { src: "https://raw.githubusercontent.com/Yusupdiva/for-delfianti/main/6.jpg", label: "Momen 6 • Delfianti" }
+    ];
+
+    const FULL_FINAL_MESSAGE = "I Love U So Much More Than Anything Forever My Loveeee Delfianti Azzahra, S.Pd.,";
+
+    const ROMANTIC_TRACKS = [
+      {
+        title: "Velvet Sunset Waltz",
+        tempoMs: 3200,
+        waveA: "sine",
+        waveB: "triangle",
+        cutoff: 1100,
+        chords: [
+          [261.63, 329.63, 392.00, 493.88],
+          [220.00, 261.63, 329.63, 392.00],
+          [174.61, 220.00, 261.63, 349.23],
+          [196.00, 246.94, 293.66, 392.00]
+        ]
+      },
+      {
+        title: "Midnight Rose Ballad",
+        tempoMs: 3600,
+        waveA: "sine",
+        waveB: "sine",
+        cutoff: 920,
+        chords: [
+          [293.66, 369.99, 440.00, 554.37],
+          [246.94, 293.66, 369.99, 440.00],
+          [196.00, 246.94, 293.66, 392.00],
+          [220.00, 277.18, 329.63, 440.00]
+        ]
+      },
+      {
+        title: "Golden Hour Whisper",
+        tempoMs: 3000,
+        waveA: "triangle",
+        waveB: "sine",
+        cutoff: 1280,
+        chords: [
+          [349.23, 440.00, 523.25, 659.25],
+          [293.66, 349.23, 440.00, 523.25],
+          [261.63, 329.63, 392.00, 493.88],
+          [196.00, 261.63, 329.63, 392.00]
+        ]
+      },
+      {
+        title: "Starlight Serenade",
+        tempoMs: 3400,
+        waveA: "sine",
+        waveB: "triangle",
+        cutoff: 1020,
+        chords: [
+          [233.08, 293.66, 349.23, 440.00],
+          [196.00, 233.08, 293.66, 349.23],
+          [174.61, 220.00, 261.63, 349.23],
+          [261.63, 329.63, 392.00, 523.25]
+        ]
+      }
+    ];
+
+    let currentTrack = null;
+    let isMuted = false;
+    let audioCtx = null;
+    let synthTimer = null;
+    let chordIndex = 0;
+    let currentPhase = "intro";
+
+    // State manual step
+    let photoCards = [];
+    let revealedPhotos = 0;
+
+    const screenIntro = document.getElementById("screen-intro");
+    const screenPhotos = document.getElementById("screen-photos");
+    const screenFinal = document.getElementById("screen-final");
+    const photoStage = document.getElementById("photo-stage");
+    const photoProgress = document.getElementById("photo-progress");
+    const photoTapHint = document.getElementById("photo-tap-hint");
+    const finalMessageEl = document.getElementById("final-message");
+    const btnReplay = document.getElementById("btn-replay");
+    const toastEl = document.getElementById("toast");
+    const btnMute = document.getElementById("btn-mute");
+    const musicStatus = document.getElementById("music-status");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    function setScreen(phase) {
+      currentPhase = phase;
+      screenIntro.classList.toggle("hidden-screen", phase !== "intro");
+      screenPhotos.classList.toggle("hidden-screen", phase !== "photos");
+      screenFinal.classList.toggle("hidden-screen", phase !== "final");
+    }
+
+    /* ==================== MUSIK ROMANTIS RANDOM ==================== */
+    function pickRandomTrack(excludeCurrent = true) {
+      let candidates = ROMANTIC_TRACKS;
+      if (excludeCurrent && currentTrack && ROMANTIC_TRACKS.length > 1) {
+        candidates = ROMANTIC_TRACKS.filter((t) => t.title !== currentTrack.title);
+      }
+      currentTrack = candidates[Math.floor(Math.random() * candidates.length)];
+      chordIndex = 0;
+      musicStatus.textContent = currentTrack.title;
+      return currentTrack;
+    }
+
+    function playSynthChord() {
+      if (!audioCtx || isMuted || !currentTrack) return;
+      try {
+        const now = audioCtx.currentTime;
+        const chord = currentTrack.chords[chordIndex % currentTrack.chords.length];
+        chordIndex++;
+
+        chord.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          const filter = audioCtx.createBiquadFilter();
+
+          osc.type = i % 2 === 0 ? currentTrack.waveA : currentTrack.waveB;
+          osc.frequency.setValueAtTime(freq, now + i * 0.09);
+
+          filter.type = "lowpass";
+          filter.frequency.setValueAtTime(currentTrack.cutoff, now);
+
+          gain.gain.setValueAtTime(0.0001, now + i * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.045, now + i * 0.09 + 0.35);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + currentTrack.tempoMs / 1000 + 0.3);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now + i * 0.09);
+          osc.stop(now + currentTrack.tempoMs / 1000 + 0.35);
+        });
+      } catch (err) {}
+    }
+
+    function startRandomMusic(forceNewTrack = false) {
+      if (!currentTrack || forceNewTrack) {
+        pickRandomTrack(forceNewTrack);
+      }
+      if (synthTimer) {
+        clearInterval(synthTimer);
+        synthTimer = null;
+      }
+
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        playSynthChord();
+        synthTimer = setInterval(playSynthChord, currentTrack.tempoMs);
+      } catch (err) {
+        musicStatus.textContent = "Audio Off";
+      }
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      btnMute.textContent = isMuted ? "🔇" : "🔊";
+      if (!isMuted) {
+        startRandomMusic(false);
+      }
+      showToast(isMuted ? "Musik dimatikan" : `Memutar: ${currentTrack ? currentTrack.title : "Lagu Romantis"}`);
+    }
+
+    /* ==================== PARTIKEL HATI & CONFETTI CANVAS ==================== */
+    const canvas = document.getElementById("fx-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let confetti = [];
+
+    function resizeCanvas() {
+      const stage = document.getElementById("stage");
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = stage.clientWidth * dpr;
+      canvas.height = stage.clientHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawHeart(x, y, size, rot, color, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(0, size * 0.35);
+      ctx.bezierCurveTo(-size, -size * 0.45, -size * 0.5, -size * 1.25, 0, -size * 0.55);
+      ctx.bezierCurveTo(size * 0.5, -size * 1.25, size, -size * 0.45, 0, size * 0.35);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function seedHearts() {
+      const stage = document.getElementById("stage");
+      const w = stage.clientWidth;
+      const h = stage.clientHeight;
+      particles = Array.from({ length: 24 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        size: 6 + Math.random() * 11,
+        speedY: 0.35 + Math.random() * 0.85,
+        drift: (Math.random() - 0.5) * 0.5,
+        rot: (Math.random() - 0.5) * 0.6,
+        alpha: 0.22 + Math.random() * 0.45,
+        color: Math.random() > 0.3 ? "#ff85b3" : "#ffd6a5"
+      }));
+    }
+
+    function burstConfetti(count = 65) {
+      const stage = document.getElementById("stage");
+      const w = stage.clientWidth;
+      const colors = ["#ff4d8d", "#ffb3c6", "#ffd6a5", "#ffffff", "#ff85a1"];
+      for (let i = 0; i < count; i++) {
+        confetti.push({
+          x: w * 0.5 + (Math.random() - 0.5) * 90,
+          y: stage.clientHeight * 0.45,
+          vx: (Math.random() - 0.5) * 7,
+          vy: -3 - Math.random() * 6,
+          size: 5 + Math.random() * 6,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.22,
+          color: colors[i % colors.length],
+          alpha: 1,
+          isHeart: i % 3 === 0
+        });
+      }
+    }
+
+    function animateFX() {
+      const stage = document.getElementById("stage");
+      const w = stage.clientWidth;
+      const h = stage.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      for (const p of particles) {
+        p.y -= p.speedY;
+        p.x += p.drift + Math.sin(p.y * 0.02) * 0.25;
+        if (p.y < -20) {
+          p.y = h + 20;
+          p.x = Math.random() * w;
+        }
+        drawHeart(p.x, p.y, p.size, p.rot, p.color, p.alpha);
+      }
+
+      for (let i = confetti.length - 1; i >= 0; i--) {
+        const c = confetti[i];
+        c.x += c.vx;
+        c.y += c.vy;
+        c.vy += 0.14;
+        c.rot += c.vRot;
+        c.alpha -= 0.008;
+        if (c.alpha <= 0 || c.y > h + 30) {
+          confetti.splice(i, 1);
+          continue;
+        }
+        if (c.isHeart) {
+          drawHeart(c.x, c.y, c.size * 1.3, c.rot, c.color, c.alpha);
+        } else {
+          ctx.save();
+          ctx.translate(c.x, c.y);
+          ctx.rotate(c.rot);
+          ctx.globalAlpha = c.alpha;
+          ctx.fillStyle = c.color;
+          ctx.fillRect(-c.size / 2, -c.size / 2, c.size, c.size * 0.65);
+          ctx.restore();
+        }
+      }
+
+      requestAnimationFrame(animateFX);
+    }
+
+    /* ==================== FOTO MANUAL TAP ==================== */
+    function preparePhotoCards() {
+      photoStage.innerHTML = "";
+      revealedPhotos = 0;
+
+      const presets = [
+        { tx: -58, ty: -92, rot: -11, sc: 0.84 },
+        { tx: 62,  ty: -66, rot: 10,  sc: 0.86 },
+        { tx: -52, ty: 38,  rot: -7,  sc: 0.88 },
+        { tx: 56,  ty: 76,  rot: 9,   sc: 0.85 },
+        { tx: -12, ty: -14, rot: -4,  sc: 0.94 },
+        { tx: 16,  ty: 18,  rot: 5,   sc: 0.98 }
+      ];
+
+      photoCards = PHOTO_MOMENTS.map((moment, i) => {
+        const preset = presets[i % presets.length];
+
+        const card = document.createElement("article");
+        card.className = "photo-card";
+        card.style.setProperty("--tx", `${preset.tx}px`);
+        card.style.setProperty("--ty", `${preset.ty}px`);
+        card.style.setProperty("--rot", `${preset.rot}deg`);
+        card.style.setProperty("--sc", `${preset.sc}`);
+        card.style.setProperty("--dur", `${3.8 + (i % 3) * 0.9}s`);
+        card.style.zIndex = String(12 + i);
+
+        const frame = document.createElement("div");
+        frame.className = "photo-frame";
+
+        const img = document.createElement("img");
+        img.src = moment.src;
+        img.alt = moment.label;
+        img.loading = "eager";
+        frame.appendChild(img);
+
+        const caption = document.createElement("div");
+        caption.className = "photo-caption";
+        caption.textContent = moment.label;
+
+        card.appendChild(frame);
+        card.appendChild(caption);
+
+        photoStage.appendChild(card);
+        return card;
+      });
+
+      photoProgress.textContent = `0 dari ${photoCards.length} foto • Tap dimanapun`;
+      photoTapHint.textContent = "👆 Tap dimanapun untuk memunculkan foto 1";
+    }
+
+    function revealNextPhoto() {
+      if (revealedPhotos < photoCards.length) {
+        const card = photoCards[revealedPhotos];
+        card.classList.add("show");
+        setTimeout(() => card.classList.add("float-active"), 650);
+        revealedPhotos++;
+        burstConfetti(18);
+
+        if (revealedPhotos < photoCards.length) {
+          photoProgress.textContent = `${revealedPhotos} dari ${photoCards.length} foto`;
+          photoTapHint.textContent = `👆 Tap dimanapun untuk foto ${revealedPhotos + 1}`;
+        } else {
+          photoProgress.textContent = `Semua ${photoCards.length} foto muncul`;
+          photoTapHint.textContent = "👆 Tap dimanapun untuk ke pesan cinta";
+        }
+        return;
+      }
+
+      goToFinalScreen();
+    }
+
+    function startPhotoSequence() {
+      setScreen("photos");
+      startRandomMusic(false);
+      burstConfetti(35);
+      preparePhotoCards();
+    }
+
+    /* ==================== PESAN PENUTUP (LANGSUNG MUNCUL SEMUA) ==================== */
+    function goToFinalScreen() {
+      finalMessageEl.textContent = FULL_FINAL_MESSAGE;
+      setScreen("final");
+      burstConfetti(90);
+    }
+
+    /* ==================== EVENT LISTENERS ==================== */
+    document.getElementById("btn-yes").addEventListener("click", (e) => {
+      e.stopPropagation();
+      startPhotoSequence();
+    });
+
+    const btnNo = document.getElementById("btn-no");
+    btnNo.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const rx = (Math.random() - 0.5) * 140;
+      const ry = (Math.random() - 0.5) * 60;
+      btnNo.style.transform = `translate(${rx}px, ${ry}px)`;
+      showToast("Eits, harus klik Yes i do dong 😜");
+    });
+
+    screenPhotos.addEventListener("click", () => {
+      if (currentPhase === "photos") {
+        revealNextPhoto();
+      }
+    });
+
+
+
+    btnReplay.addEventListener("click", (e) => {
+      e.stopPropagation();
+      startPhotoSequence();
+    });
+
+    document.getElementById("btn-shuffle-song").addEventListener("click", (e) => {
+      e.stopPropagation();
+      isMuted = false;
+      btnMute.textContent = "🔊";
+      startRandomMusic(true);
+      showToast(`Lagu diganti: ${currentTrack.title}`);
+    });
+
+    btnMute.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleMute();
+    });
+
+    function unlockAudioOnce() {
+      startRandomMusic(false);
+      document.removeEventListener("pointerdown", unlockAudioOnce);
+      document.removeEventListener("keydown", unlockAudioOnce);
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    window.addEventListener("load", () => {
+      resizeCanvas();
+      seedHearts();
+      animateFX();
+      pickRandomTrack(false);
+      startRandomMusic(false);
+      document.addEventListener("pointerdown", unlockAudioOnce, { once: true });
+      document.addEventListener("keydown", unlockAudioOnce, { once: true });
+    });
+  </script>
 </body>
 </html>
